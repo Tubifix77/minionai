@@ -1,0 +1,60 @@
+{
+  "task": "level2_csv_reader",
+  "mode": "swarm",
+  "wall_clock": 6.312,
+  "inference_time": 5.88,
+  "overhead": 0.432,
+  "tokens_in": 496,
+  "tokens_out": 414,
+  "minion_calls": 5,
+  "retries": 2,
+  "verification": {
+    "syntax": {
+      "ok": true,
+      "error": null
+    },
+    "imports": {
+      "ok": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import importlib.util, sys;p=sys.argv[1];s=importlib.util.spec_from_file_location('t',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\n                                                                                                                                  ~~~~~~~~~~~~~~~~~~~~^^^\n  File \"<frozen importlib._bootstrap_external>\", line 759, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"C:\\Users\\tuebo\\AppData\\Local\\Temp\\tmpati7eodh.py\", line 1, in <module>\n    import pandas as pd\nModuleNotFoundError: No module named 'pandas'"
+    }
+  },
+  "calls": [
+    {
+      "model": "qwen3:0.6b",
+      "role": "planner",
+      "tokens_in": 152,
+      "tokens_out": 125,
+      "elapsed": 2.821
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "role": "write_function",
+      "tokens_in": 48,
+      "tokens_out": 71,
+      "elapsed": 1.871
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "role": "write_function",
+      "tokens_in": 96,
+      "tokens_out": 78,
+      "elapsed": 0.422
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "role": "debug",
+      "tokens_in": 100,
+      "tokens_out": 70,
+      "elapsed": 0.391
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "role": "debug",
+      "tokens_in": 100,
+      "tokens_out": 70,
+      "elapsed": 0.375
+    }
+  ],
+  "timestamp": "2026-05-02T03:38:02.984332",
+  "code": "import pandas as pd\n\ndef read_csv(filepath):\n    df = pd.read_csv(filepath)\n    return df.columns.tolist(), len(df)\n\nimport pandas as pd\n\ndef print_summary():\n    columns, rows = read_csv('your_file.csv')\n    print(f\"Columns: {columns}\")\n    print(f\"Rows: {rows}\")"
+}

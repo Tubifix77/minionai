@@ -1,0 +1,53 @@
+{
+  "task": "level2_csv_reader",
+  "mode": "swarm",
+  "wall_clock": 46.854,
+  "inference_time": 46.187,
+  "overhead": 0.667,
+  "tokens_in": 208,
+  "tokens_out": 238,
+  "minion_calls": 4,
+  "retries": 3,
+  "verification": {
+    "syntax": {
+      "ok": true,
+      "error": null
+    },
+    "imports": {
+      "ok": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import importlib.util, sys;p=sys.argv[1];s=importlib.util.spec_from_file_location('t',p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\n                                                                                                                                  ~~~~~~~~~~~~~~~~~~~~^^^\n  File \"<frozen importlib._bootstrap_external>\", line 759, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\n  File \"C:\\Users\\tuebo\\AppData\\Local\\Temp\\tmpux_gtmee.py\", line 1, in <module>\n    import pandas as pd\nModuleNotFoundError: No module named 'pandas'"
+    }
+  },
+  "calls": [
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "role": "write_function",
+      "tokens_in": 52,
+      "tokens_out": 46,
+      "elapsed": 4.314
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "role": "write_function",
+      "tokens_in": 52,
+      "tokens_out": 95,
+      "elapsed": 0.509
+    },
+    {
+      "model": "qwen3:8b",
+      "role": "write_function",
+      "tokens_in": 52,
+      "tokens_out": 51,
+      "elapsed": 25.105
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "role": "write_function",
+      "tokens_in": 52,
+      "tokens_out": 46,
+      "elapsed": 16.259
+    }
+  ],
+  "timestamp": "2026-05-02T21:04:54.261803",
+  "code": "import pandas as pd\n\ndef print_summary(filepath):\n    df = pd.read_csv(filepath)\n    for column in df.columns:\n        print(f\"Column: {column}, Total Rows: {len(df)}\")"
+}

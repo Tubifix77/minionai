@@ -1,0 +1,45 @@
+{
+  "task": "level2_csv_reader",
+  "mode": "swarm",
+  "wall_clock": 7.168,
+  "inference_time": 4.968,
+  "overhead": 2.2,
+  "tokens_in": 224,
+  "tokens_out": 159,
+  "minion_calls": 2,
+  "retries": 0,
+  "verification": {
+    "syntax": {
+      "ok": true,
+      "error": null
+    },
+    "imports": {
+      "ok": true,
+      "error": null
+    },
+    "tests": {
+      "ok": true,
+      "passed": 2,
+      "failed": 0,
+      "output": "============================= test session starts =============================\nplatform win32 -- Python 3.14.4, pytest-9.0.3, pluggy-1.6.0 -- C:\\Python314\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\tuebo\\AppData\\Local\\Temp\\tmpzw2mllsj\nplugins: anyio-4.13.0\ncollecting ... collected 2 items\n\ntest_target.py::test_read_csv PASSED                                     [ 50%]\ntest_target.py::test_print PASSED                                        [100%]\n\n============================== 2 passed in 0.04s ==============================\n"
+    }
+  },
+  "calls": [
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "role": "write_function",
+      "tokens_in": 67,
+      "tokens_out": 83,
+      "elapsed": 4.52
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "role": "write_function",
+      "tokens_in": 157,
+      "tokens_out": 76,
+      "elapsed": 0.448
+    }
+  ],
+  "timestamp": "2026-05-02T22:57:49.704765",
+  "code": "import csv\n\ndef read_csv(filepath):\n    with open(filepath, mode='r', newline='') as file:\n        reader = csv.reader(file)\n        header = next(reader)  # Read the header row\n        data_rows = list(reader)  # Convert remaining rows to a list of lists\n        return (header, len(data_rows))  # Return tuple containing header and row count\n\ndef print_summary(filepath):\n    header, row_count = read_csv(filepath)\n    print(f\"Header: {header}\")\n    print(f\"Row Count: {row_count}\")"
+}

@@ -1,0 +1,66 @@
+{
+  "task": "level3_func_and_tests",
+  "mode": "swarm",
+  "wall_clock": 12.535,
+  "inference_time": 6.978,
+  "overhead": 5.557,
+  "tokens_in": 686,
+  "tokens_out": 328,
+  "minion_calls": 5,
+  "retries": 2,
+  "verification": {
+    "syntax": {
+      "ok": true,
+      "error": null
+    },
+    "imports": {
+      "ok": true,
+      "error": null
+    },
+    "tests": {
+      "ok": false,
+      "passed": 0,
+      "failed": 2,
+      "output": "============================= test session starts =============================\nplatform win32 -- Python 3.14.4, pytest-9.0.3, pluggy-1.6.0 -- C:\\Python314\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\tuebo\\AppData\\Local\\Temp\\tmp_3cs0y9u\nplugins: anyio-4.13.0\ncollecting ... collected 2 items\n\ntest_target.py::test_fifteen FAILED                                      [ 50%]\ntest_target.py::test_one FAILED                                          [100%]\n\n================================== FAILURES ===================================\n________________________________ test_fifteen _________________________________\ntest_target.py:5: in test_fifteen\n    assert r[0] == '1'\nE   AssertionError: assert ['1'] == '1'\n__________________________________ test_one ___________________________________\ntest_target.py:12: in test_one\n    assert fizzbuzz(1) == ['1']\nE   AssertionError: assert [['1']] == ['1']\nE     \nE     At index 0 diff: ['1'] != '1'\nE     \nE     Full diff:\nE       [\nE     +     [\nE     -     '1',...\nE     \nE     ...Full output truncated (4 lines hidden), use '-vv' to show\n=========================== short test summary info ===========================\nFAILED test_target.py::test_fifteen - AssertionError: assert ['1'] == '1'\nFAILED test_target.py::test_one - AssertionError: assert [['1']] == ['1']\n============================== 2 failed in 0.18s ==============================\n"
+    }
+  },
+  "calls": [
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "role": "write_function",
+      "tokens_in": 100,
+      "tokens_out": 52,
+      "elapsed": 5.165
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "role": "write_function",
+      "tokens_in": 93,
+      "tokens_out": 29,
+      "elapsed": 0.235
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "role": "write_test",
+      "tokens_in": 87,
+      "tokens_out": 93,
+      "elapsed": 0.5
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "role": "debug",
+      "tokens_in": 203,
+      "tokens_out": 77,
+      "elapsed": 0.635
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "role": "debug",
+      "tokens_in": 203,
+      "tokens_out": 77,
+      "elapsed": 0.443
+    }
+  ],
+  "timestamp": "2026-05-02T19:56:13.028913",
+  "code": "def _fizzbuzz_one(i):\n    return ['Fizz' if i % 3 == 0 else 'Buzz' if i % 5 == 0 else str(i) for i in range(1, i+1)]\n\ndef fizzbuzz(n):\n    return [_fizzbuzz_one(i) for i in range(1, n+1)]"
+}

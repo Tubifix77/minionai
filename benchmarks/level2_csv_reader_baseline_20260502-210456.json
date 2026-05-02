@@ -1,0 +1,38 @@
+{
+  "task": "level2_csv_reader",
+  "mode": "baseline",
+  "wall_clock": 2.192,
+  "inference_time": 1.102,
+  "overhead": 1.09,
+  "tokens_in": 62,
+  "tokens_out": 110,
+  "minion_calls": 1,
+  "retries": 0,
+  "verification": {
+    "syntax": {
+      "ok": true,
+      "error": null
+    },
+    "imports": {
+      "ok": true,
+      "error": null
+    },
+    "tests": {
+      "ok": true,
+      "passed": 2,
+      "failed": 0,
+      "output": "============================= test session starts =============================\nplatform win32 -- Python 3.14.4, pytest-9.0.3, pluggy-1.6.0 -- C:\\Python314\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\tuebo\\AppData\\Local\\Temp\\tmprtm06pc4\nplugins: anyio-4.13.0\ncollecting ... collected 2 items\n\ntest_target.py::test_read_csv PASSED                                     [ 50%]\ntest_target.py::test_print PASSED                                        [100%]\n\n============================== 2 passed in 0.04s ==============================\n"
+    }
+  },
+  "calls": [
+    {
+      "model": "qwen2.5-coder:7b",
+      "role": "baseline",
+      "tokens_in": 62,
+      "tokens_out": 110,
+      "elapsed": 1.102
+    }
+  ],
+  "timestamp": "2026-05-02T21:04:56.454677",
+  "code": "import csv\n\ndef read_csv(filepath):\n    with open(filepath, newline='') as csvfile:\n        reader = csv.reader(csvfile)\n        headers_list = next(reader)\n        row_count = sum(1 for _ in reader)\n    return headers_list, row_count\n\ndef print_summary(filepath):\n    headers_list, row_count = read_csv(filepath)\n    print(f\"Total rows: {row_count}\")\n    for header in headers_list:\n        print(header)\n\n# Example usage:\n# print_summary('path_to_your_file.csv')"
+}

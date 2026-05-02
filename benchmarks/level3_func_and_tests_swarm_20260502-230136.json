@@ -1,0 +1,94 @@
+{
+  "task": "level3_func_and_tests",
+  "mode": "swarm",
+  "wall_clock": 123.419,
+  "inference_time": 117.163,
+  "overhead": 6.256,
+  "tokens_in": 1651,
+  "tokens_out": 1334,
+  "minion_calls": 9,
+  "retries": 2,
+  "verification": {
+    "syntax": {
+      "ok": true,
+      "error": null
+    },
+    "imports": {
+      "ok": true,
+      "error": null
+    },
+    "tests": {
+      "ok": true,
+      "passed": 2,
+      "failed": 0,
+      "output": "============================= test session starts =============================\nplatform win32 -- Python 3.14.4, pytest-9.0.3, pluggy-1.6.0 -- C:\\Python314\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\tuebo\\AppData\\Local\\Temp\\tmpqb63i55k\nplugins: anyio-4.13.0\ncollecting ... collected 2 items\n\ntest_target.py::test_fifteen PASSED                                      [ 50%]\ntest_target.py::test_one PASSED                                          [100%]\n\n============================== 2 passed in 0.04s ==============================\n"
+    }
+  },
+  "calls": [
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "role": "write_function",
+      "tokens_in": 91,
+      "tokens_out": 235,
+      "elapsed": 1.417
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "role": "write_function",
+      "tokens_in": 230,
+      "tokens_out": 157,
+      "elapsed": 0.749
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "role": "write_test",
+      "tokens_in": 303,
+      "tokens_out": 33,
+      "elapsed": 0.281
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "role": "write_function",
+      "tokens_in": 91,
+      "tokens_out": 310,
+      "elapsed": 1.501
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "role": "write_function",
+      "tokens_in": 211,
+      "tokens_out": 29,
+      "elapsed": 0.285
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "role": "write_test",
+      "tokens_in": 205,
+      "tokens_out": 161,
+      "elapsed": 0.764
+    },
+    {
+      "model": "qwen3:8b",
+      "role": "write_function",
+      "tokens_in": 91,
+      "tokens_out": 212,
+      "elapsed": 64.529
+    },
+    {
+      "model": "qwen3:8b",
+      "role": "write_function",
+      "tokens_in": 211,
+      "tokens_out": 35,
+      "elapsed": 6.33
+    },
+    {
+      "model": "qwen3:8b",
+      "role": "write_test",
+      "tokens_in": 218,
+      "tokens_out": 162,
+      "elapsed": 41.307
+    }
+  ],
+  "timestamp": "2026-05-02T23:01:36.029705",
+  "code": "def _fizzbuzz_one(i):\n    if i % 3 == 0 and i % 5 == 0:\n        return 'FizzBuzz'\n    elif i % 3 == 0:\n        return 'Fizz'\n    elif i % 5 == 0:\n        return 'Buzz'\n    else:\n        return str(i)\n\nimport pytest\n\ndef test_fizzbuzz_one():\n    assert _fizzbuzz_one(3) == 'Fizz'\n    assert _fizzbuzz_one(5) == 'Buzz'\n    assert _fizzbuzz_one(15) == 'FizzBuzz'\n    assert _fizzbuzz_one(7) == '7'\n    assert _fizzbuzz_one(1) == '1'\n    assert _fizzbuzz_one(10) == 'Buzz'\n    assert _fizzbuzz_one(6) == 'Fizz'\n    assert _fizzbuzz_one(25) == 'Buzz'\n    assert _fizzbuzz_one(30) == 'FizzBuzz'\n\ndef fizzbuzz(n):\n    result = []\n    for i in range(1, n + 1):\n        result.append(_fizzbuzz_one(i))\n    return result"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "level3_func_and_tests",
+  "level": 3,
+  "description": "Write a Python function called fizzbuzz(n) that returns a list of strings from 1 to n: 'Fizz' for multiples of 3, 'Buzz' for multiples of 5, 'FizzBuzz' for both, and the number as string otherwise. Then write pytest tests for it.",
+  "baseline_prompt": "Write a Python function fizzbuzz(n) that returns a list of strings from 1 to n: 'Fizz' for multiples of 3, 'Buzz' for 5, 'FizzBuzz' for both, else the number as string. Return ONLY the code.",
+  "test_code": "from target import fizzbuzz\n\ndef test_fifteen():\n    r = fizzbuzz(15)\n    assert r[0] == '1'\n    assert r[2] == 'Fizz'\n    assert r[4] == 'Buzz'\n    assert r[14] == 'FizzBuzz'\n    assert len(r) == 15\n\ndef test_one():\n    assert fizzbuzz(1) == ['1']\n"
+}

@@ -1,0 +1,31 @@
+{
+  "task": "level1_reverse",
+  "mode": "swarm",
+  "wall_clock": 2.0,
+  "inference_time": 1.9,
+  "overhead": 0.1,
+  "tokens_in": 32,
+  "tokens_out": 15,
+  "minion_calls": 1,
+  "retries": 0,
+  "verification": {
+    "syntax": {
+      "ok": true,
+      "error": null
+    },
+    "imports": {
+      "ok": false,
+      "error": "File \"<string>\", line 1\n    import importlib.util;s=importlib.util.spec_from_file_location('t','C:\\Users\\tuebo\\AppData\\Local\\Temp\\tmplpbcztbv.py');m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\n                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: (unicode error) 'unicodeescape' codec can't decode bytes in position 2-3: truncated \\UXXXXXXXX escape"
+    }
+  },
+  "calls": [
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "role": "write_function",
+      "tokens_in": 32,
+      "tokens_out": 15,
+      "elapsed": 1.9
+    }
+  ],
+  "timestamp": "2026-04-30T21:25:31.864687"
+}

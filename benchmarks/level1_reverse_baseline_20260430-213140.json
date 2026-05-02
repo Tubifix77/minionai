@@ -1,0 +1,37 @@
+{
+  "task": "level1_reverse",
+  "mode": "baseline",
+  "wall_clock": 1.42,
+  "inference_time": 0.439,
+  "overhead": 0.981,
+  "tokens_in": 31,
+  "tokens_out": 15,
+  "minion_calls": 1,
+  "retries": 0,
+  "verification": {
+    "syntax": {
+      "ok": true,
+      "error": null
+    },
+    "imports": {
+      "ok": true,
+      "error": null
+    },
+    "tests": {
+      "ok": true,
+      "passed": 4,
+      "failed": 0,
+      "output": "============================= test session starts =============================\nplatform win32 -- Python 3.14.4, pytest-9.0.3, pluggy-1.6.0 -- C:\\Python314\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\tuebo\\AppData\\Local\\Temp\\tmpmnxdc1t6\nplugins: anyio-4.13.0\ncollecting ... collected 4 items\n\ntest_target.py::test_basic PASSED                                        [ 25%]\ntest_target.py::test_empty PASSED                                        [ 50%]\ntest_target.py::test_single PASSED                                       [ 75%]\ntest_target.py::test_palindrome PASSED                                   [100%]\n\n============================== 4 passed in 0.04s ==============================\n"
+    }
+  },
+  "calls": [
+    {
+      "model": "qwen2.5-coder:7b",
+      "role": "baseline",
+      "tokens_in": 31,
+      "tokens_out": 15,
+      "elapsed": 0.439
+    }
+  ],
+  "timestamp": "2026-04-30T21:31:40.264536"
+}

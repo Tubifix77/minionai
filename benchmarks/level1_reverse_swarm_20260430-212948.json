@@ -1,0 +1,37 @@
+{
+  "task": "level1_reverse",
+  "mode": "swarm",
+  "wall_clock": 0.613,
+  "inference_time": 0.357,
+  "overhead": 0.256,
+  "tokens_in": 32,
+  "tokens_out": 15,
+  "minion_calls": 1,
+  "retries": 0,
+  "verification": {
+    "syntax": {
+      "ok": true,
+      "error": null
+    },
+    "imports": {
+      "ok": true,
+      "error": null
+    },
+    "tests": {
+      "ok": false,
+      "passed": 0,
+      "failed": 0,
+      "output": "C:\\Python314\\python.exe: No module named pytest\n"
+    }
+  },
+  "calls": [
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "role": "write_function",
+      "tokens_in": 32,
+      "tokens_out": 15,
+      "elapsed": 0.357
+    }
+  ],
+  "timestamp": "2026-04-30T21:29:48.710177"
+}

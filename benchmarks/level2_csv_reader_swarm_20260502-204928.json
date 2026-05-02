@@ -1,0 +1,87 @@
+{
+  "task": "level2_csv_reader",
+  "mode": "swarm",
+  "wall_clock": 155.519,
+  "inference_time": 150.097,
+  "overhead": 5.422,
+  "tokens_in": 1186,
+  "tokens_out": 1173,
+  "minion_calls": 8,
+  "retries": 3,
+  "verification": {
+    "syntax": {
+      "ok": true,
+      "error": null
+    },
+    "imports": {
+      "ok": true,
+      "error": null
+    },
+    "tests": {
+      "ok": false,
+      "passed": 0,
+      "failed": 0,
+      "output": "============================= test session starts =============================\nplatform win32 -- Python 3.14.4, pytest-9.0.3, pluggy-1.6.0 -- C:\\Python314\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\tuebo\\AppData\\Local\\Temp\\tmp0c61ixbw\nplugins: anyio-4.13.0\ncollecting ... collected 0 items / 1 error\n\n=================================== ERRORS ====================================\n_______________________ ERROR collecting test_target.py _______________________\nImportError while importing test module 'C:\\Users\\tuebo\\AppData\\Local\\Temp\\tmp0c61ixbw\\test_target.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nC:\\Python314\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_target.py:2: in <module>\n    from target import read_csv, print_summary\nE   ImportError: cannot import name 'read_csv' from 'target' (C:\\Users\\tuebo\\AppData\\Local\\Temp\\tmp0c61ixbw\\target.py)\n=========================== short test summary info ===========================\nERROR test_target.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n============================== 1 error in 0.28s ===============================\n"
+    }
+  },
+  "calls": [
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "role": "write_function",
+      "tokens_in": 119,
+      "tokens_out": 101,
+      "elapsed": 4.486
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "role": "write_function",
+      "tokens_in": 167,
+      "tokens_out": 107,
+      "elapsed": 0.563
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "role": "write_function",
+      "tokens_in": 119,
+      "tokens_out": 102,
+      "elapsed": 0.522
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "role": "write_function",
+      "tokens_in": 163,
+      "tokens_out": 109,
+      "elapsed": 0.58
+    },
+    {
+      "model": "qwen3:8b",
+      "role": "write_function",
+      "tokens_in": 119,
+      "tokens_out": 98,
+      "elapsed": 46.136
+    },
+    {
+      "model": "qwen3:8b",
+      "role": "write_function",
+      "tokens_in": 180,
+      "tokens_out": 500,
+      "elapsed": 47.555
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "role": "write_function",
+      "tokens_in": 119,
+      "tokens_out": 114,
+      "elapsed": 49.731
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "role": "write_function",
+      "tokens_in": 200,
+      "tokens_out": 42,
+      "elapsed": 0.524
+    }
+  ],
+  "timestamp": "2026-05-02T20:49:28.650992",
+  "code": "def _print_summary_one(i):\n    import csv\n\n    def read_csv(filepath):\n        with open(filepath, newline='') as csvfile:\n            reader = csv.reader(csvfile)\n            header = next(reader)\n            row_count = sum(1 for row in reader)\n        return header, row_count\n\n    def print_summary(filepath):\n        header, row_count = read_csv(filepath)\n        print(f\"Total rows: {row_count}\")\n        for column in header:\n            print(column)\n\n    # Assuming i is the filepath\n    print_summary(i)\n\ndef print_summary(filepath):\n    summary_list = []\n    for i in range(1, filepath + 1):\n        summary_list.append(_print_summary_one(i))\n    return summary_list"
+}

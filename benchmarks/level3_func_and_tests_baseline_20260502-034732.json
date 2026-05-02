@@ -1,0 +1,38 @@
+{
+  "task": "level3_func_and_tests",
+  "mode": "baseline",
+  "wall_clock": 4.084,
+  "inference_time": 3.136,
+  "overhead": 0.948,
+  "tokens_in": 47,
+  "tokens_out": 63,
+  "minion_calls": 1,
+  "retries": 0,
+  "verification": {
+    "syntax": {
+      "ok": true,
+      "error": null
+    },
+    "imports": {
+      "ok": true,
+      "error": null
+    },
+    "tests": {
+      "ok": true,
+      "passed": 2,
+      "failed": 0,
+      "output": "============================= test session starts =============================\nplatform win32 -- Python 3.14.4, pytest-9.0.3, pluggy-1.6.0 -- C:\\Python314\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\tuebo\\AppData\\Local\\Temp\\tmphyh8a5w5\nplugins: anyio-4.13.0\ncollecting ... collected 2 items\n\ntest_target.py::test_fifteen PASSED                                      [ 50%]\ntest_target.py::test_one PASSED                                          [100%]\n\n============================== 2 passed in 0.03s ==============================\n"
+    }
+  },
+  "calls": [
+    {
+      "model": "qwen2.5-coder:7b",
+      "role": "baseline",
+      "tokens_in": 47,
+      "tokens_out": 63,
+      "elapsed": 3.136
+    }
+  ],
+  "timestamp": "2026-05-02T03:47:32.650822",
+  "code": "def fizzbuzz(n):\n    return ['FizzBuzz' if i % 15 == 0 else 'Fizz' if i % 3 == 0 else 'Buzz' if i % 5 == 0 else str(i) for i in range(1, n+1)]"
+}

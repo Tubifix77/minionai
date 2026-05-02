@@ -1,0 +1,16 @@
+{
+  "name": "level1_reverse",
+  "level": 1,
+  "description": "Write a function that reverses a string",
+  "subtasks": [
+    {
+      "id": 1,
+      "type": "write_function",
+      "description": "reverses a string",
+      "func_name": "reverse_string",
+      "params": "s: str",
+      "depends_on": []
+    }
+  ],
+  "test_code": "from target import reverse_string\n\ndef test_basic():\n    assert reverse_string('hello') == 'olleh'\n\ndef test_empty():\n    assert reverse_string('') == ''\n\ndef test_single():\n    assert reverse_string('a') == 'a'\n\ndef test_palindrome():\n    assert reverse_string('racecar') == 'racecar'\n"
+}

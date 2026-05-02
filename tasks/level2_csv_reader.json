@@ -1,0 +1,7 @@
+{
+  "name": "level2_csv_reader",
+  "level": 2,
+  "description": "Write a Python module with two functions: read_csv(filepath) that reads a CSV file using the csv standard library and returns a tuple of (list of header strings, integer row count excluding header), and print_summary(filepath) that calls read_csv and prints each column name and the total row count.",
+  "baseline_prompt": "Write a Python module with two functions: read_csv(filepath) that reads a CSV and returns (headers_list, row_count), and print_summary(filepath) that prints each column name and total row count. Use only the csv standard library. Return ONLY the code.",
+  "test_code": "import os, tempfile\nfrom target import read_csv, print_summary\n\ndef make_csv(tmp):\n    p = os.path.join(tmp, 't.csv')\n    with open(p,'w') as f:\n        f.write('name,age,city\\nAlice,30,NYC\\nBob,25,LA\\n')\n    return p\n\ndef test_read_csv():\n    tmp = tempfile.mkdtemp()\n    p = make_csv(tmp)\n    h, count = read_csv(p)\n    assert 'name' in h\n    assert 'age' in h\n    assert count == 2\n\ndef test_print(capsys):\n    tmp = tempfile.mkdtemp()\n    p = make_csv(tmp)\n    print_summary(p)\n    out = capsys.readouterr().out\n    assert 'name' in out\n    assert '2' in out\n"
+}

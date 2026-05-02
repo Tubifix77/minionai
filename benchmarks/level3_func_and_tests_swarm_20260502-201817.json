@@ -1,0 +1,73 @@
+{
+  "task": "level3_func_and_tests",
+  "mode": "swarm",
+  "wall_clock": 117.906,
+  "inference_time": 111.229,
+  "overhead": 6.677,
+  "tokens_in": 1203,
+  "tokens_out": 1097,
+  "minion_calls": 6,
+  "retries": 3,
+  "verification": {
+    "syntax": {
+      "ok": true,
+      "error": null
+    },
+    "imports": {
+      "ok": true,
+      "error": null
+    },
+    "tests": {
+      "ok": false,
+      "passed": 0,
+      "failed": 0,
+      "output": "============================= test session starts =============================\nplatform win32 -- Python 3.14.4, pytest-9.0.3, pluggy-1.6.0 -- C:\\Python314\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\tuebo\\AppData\\Local\\Temp\\tmp8h0wj_yf\nplugins: anyio-4.13.0\ncollecting ... collected 0 items / 1 error\n\n=================================== ERRORS ====================================\n_______________________ ERROR collecting test_target.py _______________________\nImportError while importing test module 'C:\\Users\\tuebo\\AppData\\Local\\Temp\\tmp8h0wj_yf\\test_target.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nC:\\Python314\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntest_target.py:1: in <module>\n    from target import fizzbuzz\nE   ImportError: cannot import name 'fizzbuzz' from 'target' (C:\\Users\\tuebo\\AppData\\Local\\Temp\\tmp8h0wj_yf\\target.py)\n=========================== short test summary info ===========================\nERROR test_target.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n============================== 1 error in 0.27s ===============================\n"
+    }
+  },
+  "calls": [
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "role": "write_function",
+      "tokens_in": 100,
+      "tokens_out": 148,
+      "elapsed": 0.888
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "role": "write_function",
+      "tokens_in": 148,
+      "tokens_out": 29,
+      "elapsed": 0.232
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "role": "write_test",
+      "tokens_in": 142,
+      "tokens_out": 66,
+      "elapsed": 0.397
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "role": "debug",
+      "tokens_in": 260,
+      "tokens_out": 152,
+      "elapsed": 0.73
+    },
+    {
+      "model": "qwen3:8b",
+      "role": "debug",
+      "tokens_in": 260,
+      "tokens_out": 627,
+      "elapsed": 93.058
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "role": "debug",
+      "tokens_in": 293,
+      "tokens_out": 75,
+      "elapsed": 15.924
+    }
+  ],
+  "timestamp": "2026-05-02T20:18:17.413353",
+  "code": "def _fizzbuzz_one(i):\n    if i % 3 == 0 and i % 5 == 0:\n        return ['FizzBuzz']\n    elif i % 3 == 0:\n        return ['Fizz']\n    elif i % 5 == 0:\n        return ['Buzz']\n    else:\n        return [str(i)]"
+}
